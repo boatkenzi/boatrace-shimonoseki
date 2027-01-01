@@ -754,8 +754,759 @@
         "scratched"
       ],
       "missing_rate": 0.9302
+    },
+    "10": {
+      "fields": {
+        "entry": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "racer_stats": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "motor_rate": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "comments": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "motor_history": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "motor_previous_evaluation": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "ability": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "meeting_results": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "reporter_prediction": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "course_last10": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "course_stats": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "score_rate": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "qualification_scenarios": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "recent_meetings": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "pre_inspection_time": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "score_ranking": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "meeting_st": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "exhibition_st": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "entry_order": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "exhibition_time": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "lap_time": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "turn_time": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "straight_time": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "tilt": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "parts": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "exhibition_weather": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "start_exhibition_evaluation": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "odds": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "result": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "payout": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "race_weather": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "expert_prediction": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "latest_comments": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "local current day differs or source unavailable; no substitution"
+        },
+        "venue_course_stats": {
+          "status": "derived",
+          "value": {
+            "races": 2336,
+            "from": "2026-01-01",
+            "to": "2026-12-31",
+            "courses": {
+              "1": {
+                "starts": 2318,
+                "win_rate": 61.9,
+                "top2_rate": 79.0,
+                "top3_rate": 87.2,
+                "wins": 1435,
+                "winning_techniques": {
+                  "逃げ": 1367,
+                  "抜き": 65,
+                  "恵まれ": 3
+                }
+              },
+              "2": {
+                "starts": 2330,
+                "win_rate": 11.5,
+                "top2_rate": 37.3,
+                "top3_rate": 57.3,
+                "wins": 267,
+                "winning_techniques": {
+                  "差し": 175,
+                  "まくり": 67,
+                  "抜き": 22,
+                  "恵まれ": 3
+                }
+              },
+              "3": {
+                "starts": 2329,
+                "win_rate": 11.2,
+                "top2_rate": 34.3,
+                "top3_rate": 55.6,
+                "wins": 260,
+                "winning_techniques": {
+                  "差し": 30,
+                  "まくり": 81,
+                  "まくり差し": 113,
+                  "抜き": 30,
+                  "恵まれ": 6
+                }
+              },
+              "4": {
+                "starts": 2330,
+                "win_rate": 9.0,
+                "top2_rate": 25.4,
+                "top3_rate": 45.6,
+                "wins": 209,
+                "winning_techniques": {
+                  "差し": 30,
+                  "まくり": 100,
+                  "まくり差し": 60,
+                  "抜き": 17,
+                  "恵まれ": 2
+                }
+              },
+              "5": {
+                "starts": 2328,
+                "win_rate": 5.2,
+                "top2_rate": 17.8,
+                "top3_rate": 36.3,
+                "wins": 122,
+                "winning_techniques": {
+                  "差し": 2,
+                  "まくり": 20,
+                  "まくり差し": 80,
+                  "抜き": 17,
+                  "恵まれ": 3
+                }
+              },
+              "6": {
+                "starts": 2301,
+                "win_rate": 1.9,
+                "top2_rate": 7.3,
+                "top3_rate": 19.5,
+                "wins": 43,
+                "winning_techniques": {
+                  "差し": 2,
+                  "まくり": 19,
+                  "まくり差し": 13,
+                  "抜き": 7,
+                  "恵まれ": 2
+                }
+              }
+            }
+          },
+          "source": "https://www1.mbrace.or.jp/od2/",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "公式競走成績から自作集計。対象日より前の過去365日"
+        },
+        "course_fixed": {
+          "status": "verified",
+          "value": false,
+          "source": "https://www1.mbrace.or.jp/od2/",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "公式番組表の見出し"
+        },
+        "racer_techniques": {
+          "status": "missing",
+          "value": null,
+          "source": "",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "元データ未取得"
+        },
+        "extra_rates": {
+          "status": "missing",
+          "value": null,
+          "source": "",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "元データ未取得"
+        },
+        "field_ranks": {
+          "status": "missing",
+          "value": null,
+          "source": "",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "元データ未取得"
+        },
+        "stabilizer": {
+          "status": "missing",
+          "value": null,
+          "source": "",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "元データ未取得"
+        },
+        "new_propeller": {
+          "status": "missing",
+          "value": null,
+          "source": "",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "元データ未取得"
+        },
+        "venue_wind_stats": {
+          "status": "derived",
+          "value": {
+            "全体": {
+              "races": 12,
+              "win_rates": {
+                "1": 75.0,
+                "2": 8.3,
+                "3": 8.3,
+                "4": 0.0,
+                "5": 8.3,
+                "6": 0.0
+              },
+              "course1_range": [
+                46.8,
+                91.1
+              ],
+              "techniques": {
+                "逃げ": 66.7,
+                "差し": 8.3,
+                "まくり": 16.7,
+                "抜き": 8.3
+              }
+            },
+            "方角:北西": {
+              "races": 1,
+              "win_rates": {
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 100.0,
+                "6": 0.0
+              },
+              "course1_range": [
+                0.0,
+                79.3
+              ],
+              "techniques": {
+                "差し": 100.0
+              }
+            },
+            "方角:東": {
+              "races": 1,
+              "win_rates": {
+                "1": 100.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.0,
+                "6": 0.0
+              },
+              "course1_range": [
+                20.7,
+                100.0
+              ],
+              "techniques": {
+                "逃げ": 100.0
+              }
+            },
+            "方角:無風": {
+              "races": 10,
+              "win_rates": {
+                "1": 80.0,
+                "2": 10.0,
+                "3": 10.0,
+                "4": 0.0,
+                "5": 0.0,
+                "6": 0.0
+              },
+              "course1_range": [
+                49.0,
+                94.3
+              ],
+              "techniques": {
+                "逃げ": 70.0,
+                "まくり": 20.0,
+                "抜き": 10.0
+              }
+            },
+            "波高:4cm以下": {
+              "races": 12,
+              "win_rates": {
+                "1": 75.0,
+                "2": 8.3,
+                "3": 8.3,
+                "4": 0.0,
+                "5": 8.3,
+                "6": 0.0
+              },
+              "course1_range": [
+                46.8,
+                91.1
+              ],
+              "techniques": {
+                "逃げ": 66.7,
+                "差し": 8.3,
+                "まくり": 16.7,
+                "抜き": 8.3
+              }
+            },
+            "風向き:右横風": {
+              "races": 1,
+              "win_rates": {
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 100.0,
+                "6": 0.0
+              },
+              "course1_range": [
+                0.0,
+                79.3
+              ],
+              "techniques": {
+                "差し": 100.0
+              }
+            },
+            "風向き:無風": {
+              "races": 10,
+              "win_rates": {
+                "1": 80.0,
+                "2": 10.0,
+                "3": 10.0,
+                "4": 0.0,
+                "5": 0.0,
+                "6": 0.0
+              },
+              "course1_range": [
+                49.0,
+                94.3
+              ],
+              "techniques": {
+                "逃げ": 70.0,
+                "まくり": 20.0,
+                "抜き": 10.0
+              }
+            },
+            "風向き:追い風": {
+              "races": 1,
+              "win_rates": {
+                "1": 100.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.0,
+                "6": 0.0
+              },
+              "course1_range": [
+                20.7,
+                100.0
+              ],
+              "techniques": {
+                "逃げ": 100.0
+              }
+            },
+            "風向きと風速:右横風 0〜2m": {
+              "races": 1,
+              "win_rates": {
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 100.0,
+                "6": 0.0
+              },
+              "course1_range": [
+                0.0,
+                79.3
+              ],
+              "techniques": {
+                "差し": 100.0
+              }
+            },
+            "風向きと風速:無風 0〜2m": {
+              "races": 10,
+              "win_rates": {
+                "1": 80.0,
+                "2": 10.0,
+                "3": 10.0,
+                "4": 0.0,
+                "5": 0.0,
+                "6": 0.0
+              },
+              "course1_range": [
+                49.0,
+                94.3
+              ],
+              "techniques": {
+                "逃げ": 70.0,
+                "まくり": 20.0,
+                "抜き": 10.0
+              }
+            },
+            "風向きと風速:追い風 0〜2m": {
+              "races": 1,
+              "win_rates": {
+                "1": 100.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.0,
+                "6": 0.0
+              },
+              "course1_range": [
+                20.7,
+                100.0
+              ],
+              "techniques": {
+                "逃げ": 100.0
+              }
+            },
+            "風速:0〜2m": {
+              "races": 12,
+              "win_rates": {
+                "1": 75.0,
+                "2": 8.3,
+                "3": 8.3,
+                "4": 0.0,
+                "5": 8.3,
+                "6": 0.0
+              },
+              "course1_range": [
+                46.8,
+                91.1
+              ],
+              "techniques": {
+                "逃げ": 66.7,
+                "差し": 8.3,
+                "まくり": 16.7,
+                "抜き": 8.3
+              }
+            }
+          },
+          "source": "https://www1.mbrace.or.jp/od2/",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "公式競走成績から自作集計。対象日より前の過去365日。風と波は各レースの公式記録"
+        },
+        "wind_match": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www1.mbrace.or.jp/od2/",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "展示前のため未確定"
+        },
+        "scratched": {
+          "status": "missing",
+          "value": null,
+          "source": "https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php?targetday=20270101&race=10&req=syussou&run=0",
+          "collected_at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "detail": "展示前またはオッズ未取得のため未確定"
+        }
+      },
+      "attempts": [
+        {
+          "at": "2027-01-01T19:11:42+09:00",
+          "phase": "live",
+          "statuses": {
+            "entry": "missing",
+            "racer_stats": "missing",
+            "motor_rate": "missing",
+            "comments": "missing",
+            "motor_history": "missing",
+            "motor_previous_evaluation": "missing",
+            "ability": "missing",
+            "meeting_results": "missing",
+            "reporter_prediction": "missing",
+            "course_last10": "missing",
+            "course_stats": "missing",
+            "score_rate": "missing",
+            "qualification_scenarios": "missing",
+            "recent_meetings": "missing",
+            "pre_inspection_time": "missing",
+            "score_ranking": "missing",
+            "meeting_st": "missing",
+            "exhibition_st": "missing",
+            "entry_order": "missing",
+            "exhibition_time": "missing",
+            "lap_time": "missing",
+            "turn_time": "missing",
+            "straight_time": "missing",
+            "tilt": "missing",
+            "parts": "missing",
+            "exhibition_weather": "missing",
+            "start_exhibition_evaluation": "missing",
+            "odds": "missing",
+            "result": "missing",
+            "payout": "missing",
+            "race_weather": "missing",
+            "expert_prediction": "missing",
+            "latest_comments": "missing"
+          }
+        }
+      ],
+      "missing": [
+        "entry",
+        "racer_stats",
+        "motor_rate",
+        "comments",
+        "motor_history",
+        "motor_previous_evaluation",
+        "ability",
+        "meeting_results",
+        "reporter_prediction",
+        "course_last10",
+        "course_stats",
+        "score_rate",
+        "qualification_scenarios",
+        "recent_meetings",
+        "pre_inspection_time",
+        "score_ranking",
+        "meeting_st",
+        "exhibition_st",
+        "entry_order",
+        "exhibition_time",
+        "lap_time",
+        "turn_time",
+        "straight_time",
+        "tilt",
+        "parts",
+        "exhibition_weather",
+        "start_exhibition_evaluation",
+        "odds",
+        "result",
+        "payout",
+        "race_weather",
+        "expert_prediction",
+        "latest_comments",
+        "racer_techniques",
+        "extra_rates",
+        "field_ranks",
+        "stabilizer",
+        "new_propeller",
+        "wind_match",
+        "scratched"
+      ],
+      "missing_rate": 0.9302
     }
   },
   "meeting_status": "held",
-  "updated_at": "2027-01-01T19:08:17+09:00"
+  "updated_at": "2027-01-01T19:11:42+09:00"
 }
