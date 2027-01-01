@@ -1,6 +1,6 @@
 import unittest
 from itertools import permutations
-from collector import number,st,odds_rows,merge,COMBOS,national_tables,weather_reference,ALL
+from collector import number,st,odds_rows,merge,COMBOS,national_tables,weather_reference,ALL,fetch_ajax
 import shimonoseki as sh
 
 def c(text='',cls=''): return {'text':str(text),'cls':cls}
@@ -51,6 +51,24 @@ class Validation(unittest.TestCase):
         self.assertRaises(ValueError,sh.check_ajax,html,'2027-01-01',2,'syussou')
         self.assertEqual(len(ALL),43);self.assertNotIn('pit_report',ALL)
         self.assertIn('score_ranking',ALL);self.assertIn('expert_prediction',ALL)
+    def test_ajax_sends_xhr_header_and_rejects_empty(self):
+        # 公式AJAXは X-Requested-With 無しだと200で空応答になるため、ヘッダ必須。
+        calls={}
+        class Resp:
+            ok=True;status=200
+            def __init__(self,body): self.body=body
+            def text(self): return self.body
+        class Req:
+            def __init__(self,body): self.body=body
+            def get(self,url,headers=None,timeout=None):
+                calls.update(url=url,headers=headers);return Resp(self.body)
+        class Page:
+            def __init__(self,body): self.request=Req(body)
+        html="<script>class='tab_race done selected' data-day='20270101' data-race='10' data-req='syussou'</script>"
+        url,_=fetch_ajax(Page(html),'2027-01-01',10,'syussou')
+        self.assertIn('race=10',url)
+        self.assertEqual(calls['headers']['X-Requested-With'],'XMLHttpRequest')
+        self.assertRaises(ValueError,fetch_ajax,Page(''),'2027-01-01',10,'syussou')
     def test_weather_reference(self):
         self.assertEqual(weather_reference('水面気象状況（11R終了時点）',12)[0],'verified')
         self.assertEqual(weather_reference('水面気象状況（12R終了時点）',12)[0],'partial')

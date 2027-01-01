@@ -42,7 +42,13 @@ def fetch(page,url):
     return page.content()
 
 def fetch_ajax(page,day,race,req):
-    url=ajax_url(day,race,req);html=fetch(page,url)
+    # 公式AJAXは X-Requested-With が無いと200で空応答を返す(2027-01-01実測)。
+    # page.goto の直接遷移では付かないため、リクエストAPIでヘッダを明示する。
+    url=ajax_url(day,race,req)
+    response=page.request.get(url,headers={'X-Requested-With':'XMLHttpRequest','Referer':SP},timeout=30000)
+    if not response.ok: raise ValueError(f'下関公式AJAX HTTP {response.status}')
+    html=response.text()
+    if not html.strip(): raise ValueError('下関公式AJAXが空応答')
     sh.check_ajax(html,day,race,req)
     return url,sh.soup(html)
 
@@ -332,7 +338,7 @@ def main():
         local_ready=False
         if a.phase!='night':
             try:
-                html=fetch(page,ajax_url(a.date,1,'syussou'));sh.check_ajax(html,a.date,1,'syussou');local_ready=True
+                fetch_ajax(page,a.date,1,'syussou');local_ready=True
             except Exception as e: print('local init:',str(e)[:200])
         if a.phase=='prefetch' and not local_ready:
             print('先取り: 下関公式がまだ翌日分に切り替わっていないため保存しない');browser.close();return
