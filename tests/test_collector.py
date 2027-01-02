@@ -49,7 +49,7 @@ class Validation(unittest.TestCase):
         html="<script>class='tab_race done selected' data-day='20270101' data-race='1' data-req='syussou'</script>"
         sh.check_ajax(html,'2027-01-01',1,'syussou')
         self.assertRaises(ValueError,sh.check_ajax,html,'2027-01-01',2,'syussou')
-        self.assertEqual(len(ALL),43);self.assertNotIn('pit_report',ALL)
+        self.assertEqual(len(ALL),47);self.assertNotIn('pit_report',ALL)
         self.assertIn('score_ranking',ALL);self.assertIn('expert_prediction',ALL)
     def test_ajax_sends_xhr_header_and_rejects_empty(self):
         # 公式AJAXは X-Requested-With 無しだと200で空応答になるため、ヘッダ必須。
@@ -212,5 +212,71 @@ class ScratchTests(unittest.TestCase):
     def test_result_wins(self):
         import scratch,collector as c
         f=self.f('2','');f['result']={'value':{k:{'finish':'欠' if k=='2' else k} for k in '123456'}};c.set_scratched(f,'archive');self.assertEqual((f['scratched']['value'],f['scratched']['status']),(['2'],'derived'))
+
+class LegTests(unittest.TestCase):
+    def test_mark_conversion(self):
+        # ico_1=◎ 2=○ 3=× 4=△ (唐津とは3・4が逆)
+        leg={k:{'dash_mark_code':1,'stretch_mark_code':3,'turn_mark_code':4} for k in '123456'}
+        self.assertEqual(sh.leg_evaluation(leg)['1'],{'出足':'◎','伸足':'×','回足':'△'})
+        leg['1']['dash_mark_code']=9
+        with self.assertRaises(ValueError): sh.leg_evaluation(leg)
+    def test_exhibition_rating_is_missing_with_reason(self):
+        import collector as c
+        self.assertIn('exhibition_rating',ALL)
+        d={};c.failure(d,['exhibition_rating'],'url','archive','下関公式に展示評価の欄がない')
+        self.assertEqual((d['exhibition_rating']['status'],d['exhibition_rating']['value']),('missing',None))
+
+def ranking_doc():
+    ranking={str(5000+i):{'rate':round(9.0-0.2*i,2),'rank':i+1,'starts':5,'points':round((9.0-0.2*i)*5,1)} for i in range(30)}
+    ranking['4001']={'rate':7.0,'rank':10,'starts':5,'points':35}
+    ranking['4002']={'rate':5.8,'rank':20,'starts':5,'points':29}
+    ranking['4003']={'rate':3.0,'rank':40,'starts':5,'points':15}
+    for k in '456': ranking['400'+k]={'rate':6.0,'rank':18,'starts':5,'points':30}
+    scen={'1':[{'finish':i,'rate':r} for i,r in enumerate([8,7.6,7.3,7.0,6.7,6.4],1)],
+          '2':[{'finish':i,'rate':r} for i,r in enumerate([7,6.6,6.2,5.9,5.6,5.3],1)],
+          '3':[{'finish':i,'rate':r} for i,r in enumerate([4.2,3.9,3.6,3.3,3.0,2.8],1)]}
+    for k in '456': scen[k]=[{'finish':i,'rate':r} for i,r in enumerate([7.5,7.1,6.8,6.5,6.2,6.0],1)]
+    entries={r:{k:str(4000+int(k)) if r==1 else str(6000+r*10+int(k)) for k in '123456'} for r in range(1,13)}
+    entries[10]['1']='4002'
+    return entries,ranking,scen
+
+class ScoringTests(unittest.TestCase):
+    def test_battle_labels_final_day(self):
+        import scoring
+        entries,ranking,scen=ranking_doc()
+        v=scoring.battle(1,entries,ranking,scen,True)
+        self.assertEqual(v['stage'],'予選最終日');self.assertEqual(v['boats']['1']['border_rate'],6.0)
+        self.assertEqual(v['boats']['1']['label'],'安全圏')
+        self.assertEqual((v['boats']['2']['label'],v['boats']['2']['races_left_today'],v['boats']['2']['needed_points']),('勝負駆け',[1,10],13))
+        self.assertEqual(v['boats']['3']['label'],'届かない')
+    def test_battle_labels_not_final(self):
+        import scoring
+        entries,ranking,scen=ranking_doc()
+        v=scoring.battle(1,entries,ranking,scen,False)
+        self.assertEqual(v['boats']['2']['label'],'今日の着順しだいで線の上')
+    def test_set_battle_crosscheck(self):
+        import collector as c
+        entries,ranking,scen=ranking_doc()
+        doc={'date':'2027-01-01','races':{str(r):{'fields':{'entry':{'value':{k:{'registration':v} for k,v in e.items()}}}} for r,e in entries.items()}}
+        f=doc['races']['1']['fields']
+        f['qualification_scenarios']={'value':scen}
+        f['score_rate']={'value':{k:{'rate':ranking[entries[1][k]]['rate']} for k in '123456'}}
+        rank={'racers':ranking,'qualifying_finished':False,'final_day':True,'updated':'2026-12-31'}
+        c.set_battle(doc,1,rank,'morning')
+        self.assertEqual(f['qualification_battle']['status'],'derived')
+        f2=dict(f);f2.pop('qualification_battle');doc['races']['1']['fields']=f2
+        f2['score_rate']={'value':{k:{'rate':1.0} for k in '123456'}}
+        c.set_battle(doc,1,rank,'morning')
+        self.assertEqual(f2['qualification_battle']['status'],'missing')
+
+class FormTests(unittest.TestCase):
+    def test_period_stats_no_lookahead(self):
+        import collector as c,form,stats
+        k="19KBGN\n   1R       サンライズＶ                 H1800m  雨　  風  無風　 0m  波　  1cm\n  着 艇 登番 　選　手　名　　ﾓｰﾀｰ ﾎﾞｰﾄ 展示 進入 ｽﾀｰﾄﾀｲﾐﾝｸ ﾚｰｽﾀｲﾐﾝｸ ﾚｰｽﾀｲﾑ 差し\n  01  1 5382 山　下　　心　一 51  114  6.82   1    0.18     1.49.2\n  02  2 4709 岡　村　　将　也 23  120  6.72   2    0.10     1.47.0\n19KEND\n"
+        rows=stats.parse_results(k,'2026-12-30')+stats.parse_results(k,'2027-01-01')
+        f={'entry':{'value':{x:{'registration':r} for x,r in zip('123456',['5382','4709','4003','4004','4005','4006'])}}}
+        form.apply(f,rows,'2027-01-01','19','morning',c.field,c.failure)
+        v=f['period_stats'];self.assertEqual(v['status'],'derived')
+        self.assertEqual(v['value']['1']['1か月']['starts'],1);self.assertEqual(v['value']['1']['当地1年']['win_rate'],100.0)
 
 if __name__=='__main__': unittest.main()

@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from itertools import permutations
 from pathlib import Path
 from urllib.parse import urlencode, urlparse, parse_qs
-import extras, scratch, shimonoseki as sh, stats, wind
+import extras, form, scratch, scoring, shimonoseki as sh, stats, wind
 
 JST=timezone(timedelta(hours=9))
 AJAX='https://www.boatrace-shimonoseki.jp/sp/ajax/ajax_yosou.php'
@@ -12,11 +12,12 @@ SP='https://www.boatrace-shimonoseki.jp/sp/index.php'
 NATIONAL='https://www.boatrace.jp/owpc/pc/race/'
 LANES=set(str(i) for i in range(1,7))
 COMBOS={'-'.join(x) for x in permutations('123456',3)}
-EARLY=('entry','racer_stats','motor_rate','comments','motor_history','motor_previous_evaluation','ability','meeting_results','reporter_prediction','course_last10','course_stats','score_rate','qualification_scenarios','recent_meetings','pre_inspection_time','score_ranking')
-LATER=('meeting_st','exhibition_st','entry_order','exhibition_time','lap_time','turn_time','straight_time','tilt','parts','exhibition_weather','start_exhibition_evaluation','odds','result','payout','race_weather','expert_prediction','latest_comments')
-FREEZE={'comments','score_rate','qualification_scenarios','score_ranking'}
+EARLY=('entry','racer_stats','motor_rate','comments','motor_history','motor_previous_evaluation','ability','meeting_results','reporter_prediction','course_last10','course_stats','score_rate','qualification_scenarios','recent_meetings','pre_inspection_time','score_ranking','leg_evaluation')
+LATER=('meeting_st','exhibition_st','entry_order','exhibition_time','lap_time','turn_time','straight_time','tilt','parts','exhibition_weather','start_exhibition_evaluation','odds','result','payout','race_weather','expert_prediction','latest_comments','exhibition_rating')
+FREEZE={'comments','score_rate','qualification_scenarios','score_ranking','leg_evaluation','qualification_battle'}
 WIND=('venue_wind_stats','wind_match')
-ALL=EARLY+LATER+extras.EXTRA+WIND+('scratched',)
+FORM=('period_stats',)  # 期間ごとのコース別成績
+ALL=EARLY+LATER+extras.EXTRA+WIND+FORM+('scratched','qualification_battle')
 EARLY_PHASES=('prefetch','morning')
 DONE=('verified','derived','backup')
 
@@ -64,8 +65,10 @@ def local_early(page,d,day,race,phase,day_src):
         hist=sh.motor_history(s)
         field(d,'motor_history',hist,url,phase)
         field(d,'motor_previous_evaluation',{k:{'leg_mark_codes':leg[k],'previous':hist[k][0] if hist[k] else None} for k in LANES},
-              url,phase,detail='モーター評価の印は公式画像のコード(ico番号)のまま保存。記号への変換は未確認のためしない')
-    except Exception as e: failure(d,['motor_rate','motor_history','motor_previous_evaluation'],url,phase,e)
+              url,phase,detail='モーター評価の印は公式画像のコード(ico番号)のまま保存')
+        field(d,'leg_evaluation',sh.leg_evaluation(leg),url,phase,
+              detail='モーター評価の出足・伸足・回足。印画像ico_1=◎,2=○,3=×,4=△を2027-01-02に実画像で確認')
+    except Exception as e: failure(d,['motor_rate','motor_history','motor_previous_evaluation','leg_evaluation'],url,phase,e)
     try:
         field(d,'meeting_results',sh.meeting_results(s,day_src.get('day_index'),race),url,phase,
               detail='対象レースより前の節間成績だけを残す')
@@ -126,6 +129,8 @@ def weather_reference(label,race):
 
 def local_later(page,d,day,race,phase,entry):
     url,s=fetch_ajax(page,day,race,'cyokuzen');sh.players_info(s,entry)
+    # 下関公式の直前情報・スタート展示・オリジナル展示に展示評価(1〜7)の欄はない(2027-01-02実測)。
+    failure(d,['exhibition_rating'],url,phase,'下関公式に展示評価の欄がない')
     try:
         cy=sh.cyokuzen(s);ori=sh.oriten(s)
         for k in LANES:
@@ -300,6 +305,30 @@ def set_scratched(f,phase):
         return
     field(f,'scratched',boats,source,phase,detail=f'根拠: {why}。空なら欠場なし',status='derived')
 
+def set_battle(doc,race,ranking,phase):
+    """勝負駆け。公式得点率ランキングと公式得点率早見から計算し、レース後は上書きしない。"""
+    f=doc['races'][str(race)]['fields'];url=sp_url('raceinfo-tokutenrank')
+    try:
+        if not ranking: raise ValueError('得点率ランキング未取得')
+        if ranking.get('qualifying_finished'): raise ValueError('予選終了後のため表示なし')
+        if ranking.get('updated') and ranking['updated']>doc['date']: raise ValueError('ランキングの更新日が対象日より後')
+        entries={int(n):{k:e['registration'] for k,e in x['fields']['entry']['value'].items()}
+                 for n,x in doc['races'].items() if (x['fields'].get('entry') or {}).get('value')}
+        if len(entries)!=12: raise ValueError('当日の全レースの出走表がそろっていない')
+        scen=(f.get('qualification_scenarios') or {}).get('value')
+        rates=(f.get('score_rate') or {}).get('value')
+        if not scen or not rates: raise ValueError('得点率早見が未取得(予選最終日までの表示)')
+        for k,reg in entries[race].items():
+            a,b=rates[k]['rate'],(ranking['racers'].get(reg) or {}).get('rate')
+            if a is None or b is None or abs(a-b)>0.005: raise ValueError('ランキングと得点率早見の時点が合わない')
+        value=scoring.battle(race,entries,ranking['racers'],scen,ranking.get('final_day',False))
+    except Exception as e:
+        if (f.get('qualification_battle') or {}).get('value') is None:
+            f.pop('qualification_battle',None);failure(f,['qualification_battle'],url,phase,e)
+        return
+    field(f,'qualification_battle',value,url,phase,
+          detail='公式得点率ランキングと公式得点率早見から計算。18位を準優の線とみなす。線は他の選手の結果で動く',status='derived')
+
 def unfinished(doc):
     return [r for r in range(1,13) if any((doc['races'].get(str(r),{}).get('fields',{}).get(k) or {}).get('status') not in DONE for k in ('result','payout'))]
 
@@ -381,13 +410,21 @@ def main():
             except Exception as e: print(f'{race}R 展示の予備: {str(e)[:180]}')
             try: extras.apply(rec['fields'],race,a.phase,src,venue,history,a.date,field)
             except Exception as e: print(f'{race}R 追加項目: {str(e)[:180]}')
-            set_wind(rec['fields'],breeze,a.phase);set_scratched(rec['fields'],a.phase)
+            set_wind(rec['fields'],breeze,a.phase);form.apply(rec['fields'],history,a.date,'19',a.phase,field,failure);set_scratched(rec['fields'],a.phase)
             rec['attempts'].append({'at':now(),'phase':a.phase,'statuses':{k:v['status'] for k,v in new.items()}})
             rec['missing']=[k for k in ALL if rec['fields'].get(k,{}).get('status') not in DONE]
             rec['missing_rate']=round(len(rec['missing'])/len(ALL),4)
             print(f'{race}R: {len(ALL)-len(rec["missing"])}/{len(ALL)} verified; missing/partial: {", ".join(rec["missing"])}')
             doc['updated_at']=now();tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(doc,ensure_ascii=False,indent=2));tmp.replace(path)
             time.sleep(.6)
+        # 勝負駆けは、当日の全レースの出走表がそろってから計算する。
+        if a.phase in EARLY_PHASES+('live',):
+            for race in races:
+                if str(race) not in doc['races']: continue
+                set_battle(doc,race,day_src.get('score_ranking'),a.phase);rec=doc['races'][str(race)]
+                rec['missing']=[k for k in ALL if rec['fields'].get(k,{}).get('status') not in DONE]
+                rec['missing_rate']=round(len(rec['missing'])/len(ALL),4)
+            tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(doc,ensure_ascii=False,indent=2));tmp.replace(path)
         browser.close()
     if not any(r.get('fields',{}).get('entry',{}).get('value') for r in doc['races'].values()):
         print('No verified roster; do not use this day for predictions.')

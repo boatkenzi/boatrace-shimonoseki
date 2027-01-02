@@ -24,16 +24,16 @@
 
 結果は `data/YYYY-MM-DD.json` に保存され、GitHub Actions が自動でコミットする。
 
-## 実装項目（43項目）
+## 実装項目（47項目）
 
-朝までに出る項目（16）:
-`entry`（出走表）/ `racer_stats`（全国・当地勝率、平均ST等）/ `motor_rate`（モーター・ボート番号と2連対率、優出・優勝回数）/ `comments`（前日コメント）/ `motor_history`（モーターの前節〜3節前）/ `motor_previous_evaluation`（モーター評価の印コードと前節使用者）/ `ability`（能力指数・枠番相性・スタート力）/ `meeting_results`（節間成績。対象レースより前だけ）/ `reporter_prediction`（前日予想の進入・フォーカス・印コードと、信頼度つきのもう一つの予想表）/ `course_last10`（枠番別過去10走）/ `course_stats`（進入コース別選手成績）/ `score_rate`（得点率・順位）/ `qualification_scenarios`（得点率早見）/ `recent_meetings`（全国・当地の過去3節）/ `pre_inspection_time`（前検タイム）/ `score_ranking`（得点率ランキング）
+朝までに出る項目（17）:
+`entry`（出走表）/ `racer_stats`（全国・当地勝率、平均ST等）/ `motor_rate`（モーター・ボート番号と2連対率、優出・優勝回数）/ `comments`（前日コメント）/ `motor_history`（モーターの前節〜3節前）/ `motor_previous_evaluation`（モーター評価の印コードと前節使用者）/ `ability`（能力指数・枠番相性・スタート力）/ `meeting_results`（節間成績。対象レースより前だけ）/ `reporter_prediction`（前日予想の進入・フォーカス・印コードと、信頼度つきのもう一つの予想表）/ `course_last10`（枠番別過去10走）/ `course_stats`（進入コース別選手成績）/ `score_rate`（得点率・順位）/ `qualification_scenarios`（得点率早見）/ `recent_meetings`（全国・当地の過去3節）/ `pre_inspection_time`（前検タイム）/ `score_ranking`（得点率ランキング）/ `leg_evaluation`（モーター評価の出足・伸足・回足）
 
-直前・レース後の項目（17）:
-`meeting_st`（今節平均ST・スタート順）/ `exhibition_st`（展示ST）/ `entry_order`（進入順）/ `exhibition_time` / `lap_time`（一周）/ `turn_time`（まわり足）/ `straight_time`（直線）/ `tilt` / `parts`（部品交換）/ `exhibition_weather`（水面気象。観測時点ラベルつき）/ `start_exhibition_evaluation`（進入・展示ST・S/Dの実測値のみ）/ `odds`（3連単120通り）/ `result` / `payout`（3連単払戻）/ `race_weather` / `expert_prediction`（直前予想）/ `latest_comments`（コメント履歴の最新）
+直前・レース後の項目（18）:
+`meeting_st`（今節平均ST・スタート順）/ `exhibition_st`（展示ST）/ `entry_order`（進入順）/ `exhibition_time` / `lap_time`（一周）/ `turn_time`（まわり足）/ `straight_time`（直線）/ `tilt` / `parts`（部品交換）/ `exhibition_weather`（水面気象。観測時点ラベルつき）/ `start_exhibition_evaluation`（進入・展示ST・S/Dの実測値のみ）/ `odds`（3連単120通り）/ `result` / `payout`（3連単払戻）/ `race_weather` / `expert_prediction`（直前予想）/ `latest_comments`（コメント履歴の最新）/ `exhibition_rating`（展示評価。下関公式に欄がないため常に欠損＋理由）
 
-追加項目（10）:
-`venue_course_stats`（下関のコース別傾向・過去365日）/ `racer_techniques`（選手の決まり手・過去365日）/ `extra_rates`（体重・3連率等）/ `field_ranks`（6艇内の順位）/ `course_fixed`（進入固定）/ `stabilizer`（安定板使用）/ `new_propeller`（新プロペラ）/ `venue_wind_stats`（風・波ごとの傾向）/ `wind_match`（展示時の風に合う傾向）/ `scratched`（欠場判定）
+追加項目（12）:
+`venue_course_stats`（下関のコース別傾向・過去365日）/ `racer_techniques`（選手の決まり手・過去365日）/ `extra_rates`（体重・3連率等）/ `field_ranks`（6艇内の順位）/ `course_fixed`（進入固定）/ `stabilizer`（安定板使用）/ `new_propeller`（新プロペラ）/ `venue_wind_stats`（風・波ごとの傾向）/ `wind_match`（展示時の風に合う傾向）/ `scratched`（欠場判定）/ `period_stats`（期間ごとのコース別成績。公式競走成績から自作集計）/ `qualification_battle`（勝負駆け。公式得点率ランキングと公式得点率早見から計算。18位を準優の線とみなす目安。予選終了後は欠損）
 
 ## 下関特有の項目
 
@@ -49,7 +49,8 @@
 ## 未対応・注意
 
 - 潮位は収集していない（下関は海水プールで潮位情報はあるが、公式スマホ画面で安定して読める形を確認できていない）。
-- モーター評価や予想の印は公式画像のコード（ico番号）のまま保存する。◎○▲等への変換は対応を確認できていないためしない。
+- モーター評価の印は `leg_evaluation` に記号で保存する（ico_1=◎、2=○、3=×、4=△を2027-01-02に実画像で確認。唐津とは3と4が逆）。`motor_previous_evaluation` には従来どおりコードも残す。予想の印はコードのまま。
+- `exhibition_rating`（展示評価1〜7）は下関公式の直前情報・スタート展示・オリジナル展示のどこにも欄がない（2027-01-02実測）ため、項目だけ用意して常に `missing`＋理由を記録する。
 - 芦屋版の `pit_report`（選手コメントの別名）は下関では同一性を確認できていないため入れていない。
 - 風向きの対応（追い風・向い風・横風）は、公式表示で確認できた北西＝右横風と水面の向きから決めている。展示気象に公式の表示が付いていれば毎回突き合わせ、違うときは `wind_match` を使わない。
 - 進入コース別成績・得点率ランキング・前検タイムは当日の節のページしかないため、対象日がその節に含まれない日は欠損になる（別の日の値を代用しない）。

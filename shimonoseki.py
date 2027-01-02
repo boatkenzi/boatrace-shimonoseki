@@ -8,6 +8,9 @@ import re, unicodedata
 from bs4 import BeautifulSoup
 
 LANES=set('123456')
+# モーター評価の印画像 ico_1〜4.png を2027-01-02に実画像で確認した対応。
+# 唐津(ico-mark-03=△,04=×)とは3と4が逆なので注意。
+MARKS={1:'◎',2:'○',3:'×',4:'△'}
 
 def soup(html): return BeautifulSoup(html,'html.parser')
 def clean(v): return re.sub(r'\s+',' ',unicodedata.normalize('NFKC',str(v or ''))).strip()
@@ -95,6 +98,15 @@ def motor_boat(s):
                    'final_appearances':number(main[3].get_text(),0,99),'wins':number(main[4].get_text(),0,99)}
         leg[k]={'dash_mark_code':mark_code(main[5]),'stretch_mark_code':mark_code(main[6]),'turn_mark_code':mark_code(main[7])}
     return motors,boats,leg
+
+def leg_evaluation(leg):
+    """モーター評価の印コード -> 出足・伸足・回足の記号。未知のコードは推測しない。"""
+    out={}
+    for k,v in leg.items():
+        codes=(v['dash_mark_code'],v['stretch_mark_code'],v['turn_mark_code'])
+        if any(x not in MARKS for x in codes): raise ValueError('モーター評価の印コードが未確認: '+str(codes))
+        out[k]={'出足':MARKS[codes[0]],'伸足':MARKS[codes[1]],'回足':MARKS[codes[2]]}
+    return need(out,'モーター評価')
 
 def meeting_results(s,day_index=None,race=None):
     """節間成績。対象日・対象レースより前の結果だけを残す(先読み防止)。"""
@@ -387,8 +399,11 @@ def score_ranking(s,day):
                          'starts':number(main[5].get_text(),0,30),'meeting_results':compact(sub[0].get_text()),
                          'condition':text(sub[1])}
     if not out: raise ValueError('得点率ランキングが読めない')
+    body=compact(s.get_text())
     return {'title':title,'day_index':idx,
-            'updated':'-'.join(updated.groups()) if updated else None,'racers':out}
+            'updated':'-'.join(updated.groups()) if updated else None,'racers':out,
+            'qualifying_finished':'予選最終日終了時点' in body,
+            'final_day':'準優進出バトル' in title and '予選最終日終了時点' not in body}
 
 def meet_contains(s,day):
     month=None
